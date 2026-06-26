@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:favourite_places/models/favourite_place_model.dart';
 import 'package:favourite_places/providers/favourites_provider.dart';
 import 'package:favourite_places/widgets/image_input.dart';
+import 'package:favourite_places/widgets/location_input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -81,6 +82,10 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
                   onImageSelected: (selectedImage) =>
                       _selectedImage = selectedImage,
                 ),
+
+                //taking image input
+                const SizedBox(height: 10),
+                LocationInput(onLocationSelected: () {}),
 
                 const SizedBox(height: 10),
                 ElevatedButton.icon(

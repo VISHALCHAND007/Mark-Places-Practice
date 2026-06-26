@@ -35,7 +35,7 @@ class _ImageInputState extends State<ImageInput> {
   Widget build(BuildContext context) {
     Widget content = TextButton.icon(
       onPressed: _takeImage,
-      label: const Text('Take Picture'),
+      label: Text('Take Picture', style: Theme.of(context).textTheme.bodyLarge,),
       icon: const Icon(Icons.camera),
     );
 

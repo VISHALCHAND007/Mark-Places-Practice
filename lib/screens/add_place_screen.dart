@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:favourite_places/models/favourite_place_model.dart';
+import 'package:favourite_places/models/location_data.dart';
 import 'package:favourite_places/providers/favourites_provider.dart';
 import 'package:favourite_places/widgets/image_input.dart';
 import 'package:favourite_places/widgets/location_input.dart';
@@ -18,6 +19,7 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
   final _formKey = GlobalKey<FormState>();
   var _title = '';
   File? _selectedImage;
+  CustomLocationData? customLocationData;
 
   void showToast(String message) {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
@@ -33,7 +35,10 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
     if (_selectedImage == null) {
       showToast('Please click image to proceed.');
     }
-    if (isValid != null && isValid && _selectedImage != null) {
+    if(customLocationData == null) {
+      showToast('Please select your location to proceed.');
+    }
+    if (isValid != null && isValid && _selectedImage != null && customLocationData != null) {
       _formKey.currentState?.save();
       _saveFavouritePlace();
     }
@@ -44,12 +49,13 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
     ref
         .read(favouritesProvider.notifier)
         .addFavouritePlace(
-          FavouritePlaceModel(
-            id: DateTime.now().toString(),
-            title: _title,
-            image: _selectedImage!,
-          ),
-        );
+      FavouritePlaceModel(
+          id: DateTime.now().toString(),
+          title: _title,
+          image: _selectedImage!,
+          location: customLocationData!
+      ),
+    );
     Navigator.pop(context);
   }
 
@@ -80,12 +86,13 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
                 const SizedBox(height: 10),
                 ImageInput(
                   onImageSelected: (selectedImage) =>
-                      _selectedImage = selectedImage,
+                  _selectedImage = selectedImage,
                 ),
 
                 //taking image input
                 const SizedBox(height: 10),
-                LocationInput(onLocationSelected: () {}),
+                LocationInput(onLocationSelected: (locationData) =>
+                customLocationData = locationData),
 
                 const SizedBox(height: 10),
                 ElevatedButton.icon(

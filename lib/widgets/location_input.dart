@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:location/location.dart';
+import 'package:favourite_places/models/location_data.dart';
 
 class LocationInput extends StatefulWidget {
   const LocationInput({super.key, required this.onLocationSelected});
 
-  final void Function() onLocationSelected;
+  final void Function(CustomLocationData location) onLocationSelected;
 
   @override
   State<StatefulWidget> createState() {
@@ -43,7 +44,12 @@ class _LocationInputState extends State<LocationInput> {
       _userLocation = '${locationData.latitude}, ${locationData.longitude}';
     });
 
-    widget.onLocationSelected();
+    widget.onLocationSelected(
+      CustomLocationData(
+        latitude: locationData.latitude.toString(),
+        longitude: locationData.longitude.toString(),
+      ),
+    );
   }
 
   @override
@@ -53,7 +59,7 @@ class _LocationInputState extends State<LocationInput> {
       style: Theme.of(context).textTheme.bodyLarge,
     );
 
-    if(_isLoading) {
+    if (_isLoading) {
       previewContent = const CircularProgressIndicator();
     }
 

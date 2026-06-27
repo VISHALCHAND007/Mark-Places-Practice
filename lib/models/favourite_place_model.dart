@@ -1,13 +1,17 @@
 import 'dart:io';
 
+import 'package:favourite_places/models/location_data.dart';
+
 class FavouritePlaceModel {
-  const FavouritePlaceModel({
+  FavouritePlaceModel({
     required this.id,
     required this.title,
     required this.image,
+    required this.location,
   });
 
   final String id;
   final String title;
-  final File image;
+  File image;
+  final CustomLocationData location;
 }
